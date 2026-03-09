@@ -1,36 +1,108 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
-export default function Index() {
+export default function HomeScreen() {
+
+  const [phone, setPhone] = useState("");
+  const [error, setError] = useState("");
+
+  const validatePhone = (number: string) => {
+    const regex = /^[0-9]{10}$/;
+    return regex.test(number);
+  };
+
+  const handleChange = (text: string) => {
+
+    const cleaned = text.replace(/\D/g,"");
+    setPhone(cleaned);
+
+    if (!validatePhone(cleaned)) {
+      setError("Số điện thoại không đúng định dạng");
+    } else {
+      setError("");
+    }
+
+  };
+
+  const handleSubmit = () => {
+
+    if (!validatePhone(phone)) {
+
+      alert("Số điện thoại không đúng định dạng. Vui lòng nhập lại");
+
+      return;
+    }
+
+    alert("Số điện thoại hợp lệ");
+
+  };
+
   return (
     <View style={styles.container}>
-      <View style={[styles.square, { backgroundColor: "#6EC1D4" }]}>
-        <Text>Square 1</Text>
-      </View>
 
-      <View style={[styles.square, { backgroundColor: "#4DB6AC" }]}>
-        <Text>Square 2</Text>
-      </View>
+      <Text style={styles.title}>Đăng nhập</Text>
 
-      <View style={[styles.square, { backgroundColor: "#F45B69" }]}>
-        <Text>Square 3</Text>
-      </View>
+      <Text>Nhập số điện thoại</Text>
+
+      <TextInput
+        placeholder="Nhập số điện thoại của bạn"
+        keyboardType="numeric"
+        value={phone}
+        onChangeText={handleChange}
+        style={styles.input}
+      />
+
+      {error !== "" && (
+        <Text style={styles.error}>{error}</Text>
+      )}
+
+      <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+        <Text style={styles.buttonText}>Tiếp tục</Text>
+      </TouchableOpacity>
+
     </View>
   );
+
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center", // căn giữa dọc
-    alignItems: "center",     // căn giữa ngang
-    flexDirection: "row",
-    gap: 20
+
+  container:{
+    flex:1,
+    padding:20,
+    marginTop:50,
+    backgroundColor:"white",
+    justifyContent:"flex-start"
   },
 
-  square: {
-    width: 90,
-    height: 90,
-    justifyContent: "center",
-    alignItems: "center"
+  title:{
+    fontSize:22,
+    fontWeight:"bold",
+    marginBottom:20
+  },
+
+  input:{
+    borderBottomWidth:1,
+    padding:8,
+    marginTop:10
+  },
+
+  error:{
+    color:"red",
+    marginTop:5
+  },
+
+  button:{
+    backgroundColor:"blue",
+    marginTop:30,
+    padding:15,
+    borderRadius:5
+  },
+
+  buttonText:{
+    color:"white",
+    textAlign:"center",
+    fontWeight:"bold"
   }
+
 });
